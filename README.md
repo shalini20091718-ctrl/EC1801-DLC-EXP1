@@ -21,7 +21,33 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
 
+$dumpfile("boolfun.vcd");
+$dumpvars(0, boolfun_tb);
 
+$monitor("Time=%0t A=%b B=%b C=%b D=%b F=%b",
+          $time, A, B, C, D, F);
+
+A=0; B=0; C=0; D=0; #10;
+A=0; B=0; C=0; D=1; #10;
+A=0; B=0; C=1; D=0; #10;
+A=0; B=0; C=1; D=1; #10;
+
+A=0; B=1; C=0; D=0; #10;
+A=0; B=1; C=0; D=1; #10;
+A=0; B=1; C=1; D=0; #10;
+A=0; B=1; C=1; D=1; #10;
+
+A=1; B=0; C=0; D=0; #10;
+A=1; B=0; C=0; D=1; #10;
+A=1; B=0; C=1; D=0; #10;
+A=1; B=0; C=1; D=1; #10;
+
+A=1; B=1; C=0; D=0; #10;
+A=1; B=1; C=0; D=1; #10;
+A=1; B=1; C=1; D=0; #10;
+A=1; B=1; C=1; D=1; #10;
+
+$finish;
 
 ## TestBench Program
 
@@ -33,10 +59,9 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
     
 ## Truth Table
- 
-<img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/dd4ba5b9-016b-4ae5-a693-f309c60c4c0e" />
+ <img width="770" height="842" alt="image" src="https://github.com/user-attachments/assets/36373da6-f044-4fb9-98d7-9a143d556226" />
 
-## Simulation Procedure
+
 STEP 1 – Open Terminal
 Open a terminal in the experiment folder.
 bash
@@ -64,19 +89,14 @@ A DVE environment will open.
 
 ## DVE Waveform Verification
 In DVE:
-1.	Open the testbench hierarchy.
-2.	Locate the signals:
-o	A
-o	B
-o	C
-o	D
-o	F
-3.	Add the signals to the waveform window.
-4.	Run/inspect the waveform.
-5.	Verify that F = 1 whenever B and D are equal.
-6.	Verify that F = 0 whenever B and D are different.
-The waveform should agree with the truth table.
- 
+
+Open the testbench hierarchy.
+Locate the signals: o A o B o C o D o F
+Add the signals to the waveform window.
+Run/inspect the waveform.
+Verify that F = 1 whenever B and D are equal.
+Verify that F = 0 whenever B and D are different. The waveform should agree with the truth table.
+
 ### Expected Result
 The Boolean function
 F(A,B,C,D)=Σm(0,2,5,7,8,10,13,15), which simplifies to F=B'D'+BD.
@@ -85,6 +105,7 @@ and successfully implemented using Verilog HDL.
 
 ## OUTPUT
 
+<img width="1045" height="577" alt="image" src="https://github.com/user-attachments/assets/47cf07f5-4abe-4e09-b477-7acc13bfe79f" />
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
